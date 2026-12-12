@@ -1,0 +1,1 @@
+{"description":"Virtual try-on with an explainable size and returns-risk check, built on the Clothsy AI try-on API.","engines":{"node":">=20"},"name":"fit-check","private":true,"scripts":{"start":"node src/server.js","test":"node --test"},"type":"module","version":"0.1.0"}

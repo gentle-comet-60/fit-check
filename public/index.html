@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit Check — try it on, check the fit, skip the return</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>Fit Check</h1>
+  <p>See the garment on you, then check the numbers before you order.
+     Every returns-risk point carries a reason you can audit.</p>
+  <p id="mode-banner" class="banner">Checking server mode…</p>
+</header>
+
+<main>
+  <section aria-labelledby="garment-h">
+    <h2 id="garment-h">1. Pick a garment</h2>
+    <div id="garments" class="garment-grid"></div>
+  </section>
+
+  <section aria-labelledby="photo-h">
+    <h2 id="photo-h">2. Your photo (or the illustrated model)</h2>
+    <div class="photo-row">
+      <img id="person-preview" src="/assets/model-silhouette.png" alt="Illustrated model silhouette">
+      <div>
+        <label>Upload a full-length photo of yourself (JPEG/PNG, max 4 MB)
+          <input type="file" id="photo" accept="image/jpeg,image/png">
+        </label>
+        <label class="consent">
+          <input type="checkbox" id="consent">
+          I confirm this photo shows an adult who agreed to it being used for a
+          virtual try-on, and I have the right to use it. (Required — the
+          Clothsy API rejects try-ons without consent.)
+        </label>
+        <p class="hint">No photo? The illustrated model gives you a labelled
+           mock preview plus the full fit assessment. Live Clothsy try-ons
+           need a real, consented photo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="measure-h">
+    <h2 id="measure-h">3. Your measurements and size</h2>
+    <div class="form-grid">
+      <label>Height (cm) <input type="number" id="height" value="168" min="120" max="220"></label>
+      <label>Chest (cm) <input type="number" id="chest" value="92" min="60" max="160"></label>
+      <label>Waist (cm) <input type="number" id="waist" value="76" min="50" max="160"></label>
+      <label>Usual size
+        <select id="usual"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option></select>
+      </label>
+      <label>Fit preference
+        <select id="preference"><option value="close">Close</option><option value="regular" selected>Regular</option><option value="relaxed">Relaxed</option></select>
+      </label>
+      <label>Size to try
+        <select id="size"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option></select>
+      </label>
+    </div>
+    <button id="run">Run Fit Check</button>
+    <p id="error" class="error" role="alert"></p>
+  </section>
+
+  <section id="result" hidden aria-labelledby="result-h">
+    <h2 id="result-h">Your Fit Check</h2>
+    <p id="result-mode" class="banner"></p>
+    <div class="result-grid">
+      <figure>
+        <img id="result-img" alt="Try-on preview">
+        <figcaption id="result-caption"></figcaption>
+      </figure>
+      <div>
+        <h3>Returns risk: <span id="risk-band"></span> (<span id="risk-score"></span>/100)</h3>
+        <div class="meter"><div id="risk-meter"></div></div>
+        <p id="risk-advice"></p>
+        <ul id="risk-reasons"></ul>
+        <h3>Fit notes</h3>
+        <ul id="fit-notes"></ul>
+      </div>
+    </div>
+    <h3>Every size, side by side</h3>
+    <table id="compare">
+      <thead><tr><th>Size</th><th>Chest ease</th><th>Waist ease</th><th>Returns risk</th><th>Band</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p>Fit Check for HackTheFashion Global'26. Try-on images by the Clothsy AI
+     API when a server key is configured; otherwise a clearly labelled mock
+     preview. Garment and model artwork is generated illustration — no real
+     person is shown without consent.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

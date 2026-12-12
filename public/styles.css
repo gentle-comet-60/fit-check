@@ -1,0 +1,30 @@
+:root { --ink:#212529; --muted:#5c636a; --bg:#f7f4ef; --card:#fff; --accent:#3b5bdb; --line:#e2ddd2; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+header, main, footer { max-width:1020px; margin:0 auto; padding:20px; }
+h1 { font-size:40px; margin:8px 0 4px; letter-spacing:-.5px; }
+h2 { margin-top:34px; }
+.banner { background:#fff3cd; border:1px solid #e6c65c; border-radius:10px; padding:10px 14px; }
+.banner.live { background:#d3f9d8; border-color:#69db7c; }
+.garment-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+.garment { background:var(--card); border:2px solid var(--line); border-radius:14px; padding:12px; cursor:pointer; text-align:left; font:inherit; }
+.garment img { width:100%; border-radius:10px; }
+.garment.selected { border-color:var(--accent); box-shadow:0 4px 18px rgba(59,91,219,.18); }
+.garment .tag { color:var(--muted); font-size:13px; }
+.photo-row, .result-grid { display:grid; grid-template-columns:280px 1fr; gap:22px; align-items:start; }
+@media (max-width:700px){ .photo-row,.result-grid{grid-template-columns:1fr;} }
+#person-preview, #result-img { width:100%; border-radius:14px; border:1px solid var(--line); background:#fff; }
+label { display:block; margin:12px 0; }
+.consent { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; }
+.hint { color:var(--muted); font-size:14px; }
+.form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+input[type=number], select { width:100%; padding:9px; margin-top:5px; border:1px solid #c9c2b4; border-radius:8px; font:inherit; }
+button#run { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:13px 26px; font-size:17px; cursor:pointer; margin-top:10px; }
+button#run:disabled { opacity:.55; cursor:wait; }
+.error { color:#c92a2a; min-height:1.2em; }
+.meter { height:14px; background:#e9e4d8; border-radius:8px; overflow:hidden; }
+#risk-meter { height:100%; width:0; background:#2f9e44; transition:width .5s; }
+table { border-collapse:collapse; width:100%; background:var(--card); }
+th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; }
+tr.recommended { background:#e7f5e9; font-weight:600; }
+footer { color:var(--muted); font-size:14px; }
